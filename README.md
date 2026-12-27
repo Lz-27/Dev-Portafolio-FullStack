@@ -1,4 +1,4 @@
-#Portafolio Profesional  — Full Stack Developer & Data / AI
+# Portafolio Profesional  — Full Stack Developer & Data / AI
 
 Plataforma web profesional desacoplada para presentación de perfil de ingeniería, proyectos de software, acreditaciones técnicas y canal directo de contacto. Diseñada bajo una arquitectura cliente-servidor moderna con frontend en **React 19 / Vite** y backend API en **FastAPI (Python)**.
 
