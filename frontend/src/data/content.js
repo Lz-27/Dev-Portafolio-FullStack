@@ -38,7 +38,6 @@ export const SOCIAL = {
 export const NAV_LINKS = [
   { href: "#home",     label: "Inicio" },
   { href: "#about",    label: "Sobre mí" },
-  { href: "#services", label: "Servicios" },
   { href: "#skills",   label: "Stack" },
   { href: "#projects", label: "Proyectos" },
   { href: "#timeline", label: "Experiencia" },
@@ -130,47 +129,6 @@ export const TECH_TICKER = [
   "Scikit-Learn", "Next.js", "GraphQL", "Redis",
 ];
 
-// ─── SERVICES ─────────────────────────────────────────────────────────────────
-
-export const SERVICES = [
-  {
-    id: "web",
-    icon: "LayoutDashboard",
-    title: "Desarrollo web full-stack",
-    description:
-      "Aplicaciones web completas con React, TypeScript y APIs robustas. Interfaces rápidas, accesibles y preparadas para crecer.",
-    deliverables: ["SPA / SSR", "Design system", "Testing", "Deploy"],
-    ideal: "MVPs, productos y paneles",
-  },
-  {
-    id: "backend",
-    icon: "Server",
-    title: "APIs & arquitectura backend",
-    description:
-      "APIs REST y servicios backend con FastAPI, Node.js y PostgreSQL. Modelado de datos, autenticación y despliegue containerizado.",
-    deliverables: ["REST API", "Auth JWT", "PostgreSQL", "Docker"],
-    ideal: "Sistemas y microservicios",
-  },
-  {
-    id: "data",
-    icon: "BrainCircuit",
-    title: "Data science & machine learning",
-    description:
-      "Modelos predictivos, pipelines de datos y dashboards que convierten información dispersa en decisiones concretas.",
-    deliverables: ["ETL", "ML models", "Dashboards", "MLOps"],
-    ideal: "Equipos con datos",
-  },
-  {
-    id: "automation",
-    icon: "Workflow",
-    title: "Automatización & consultoría",
-    description:
-      "Automatizaciones, integraciones y auditoría técnica para eliminar trabajo manual y ordenar el stack.",
-    deliverables: ["Automation", "Integrations", "Audit", "Roadmap"],
-    ideal: "Operaciones y procesos",
-  },
-];
-
 // ─── PROCESS ──────────────────────────────────────────────────────────────────
 
 export const PROCESS = [
@@ -204,24 +162,6 @@ export const COMMITMENTS = [
   "Comunicación directa, sin intermediarios",
   "Entregas por hitos con demos funcionales",
   "Código documentado y listo para crecer",
-];
-
-export const ENGAGEMENTS = [
-  {
-    icon: "Package",
-    title: "Proyecto cerrado",
-    text: "Alcance, hitos y entregables definidos desde el inicio.",
-  },
-  {
-    icon: "RefreshCw",
-    title: "Retainer mensual",
-    text: "Evolución y soporte continuo para un producto vivo.",
-  },
-  {
-    icon: "Compass",
-    title: "Consultoría",
-    text: "Auditoría técnica y decisiones de arquitectura puntuales.",
-  },
 ];
 
 // ─── CERTIFICATIONS ───────────────────────────────────────────────────────────
