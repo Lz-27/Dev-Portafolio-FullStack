@@ -266,8 +266,7 @@
 }
 
 /* ─── Bloques de soporte ── */
-.about__offer,
-.about__method {
+.about__offer {
   margin-top: clamp(3rem, 6vw, 4.75rem);
 }
 
@@ -421,172 +420,6 @@
   margin-top: auto;
 }
 
-/* ─── Método de trabajo ── */
-.about__method-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(255px, 0.36fr);
-  align-items: stretch;
-  gap: var(--space-3);
-}
-
-.about__steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about__step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: var(--space-4);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  transition:
-    transform var(--transition-normal),
-    border-color var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-.about__step::after {
-  content: "";
-  position: absolute;
-  top: var(--space-4);
-  bottom: var(--space-4);
-  left: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--brand-primary);
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.about__step:hover {
-  border-color: var(--border-default);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-
-.about__step:hover::after { opacity: 1; }
-
-.about__step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: 0.15rem;
-}
-
-.about__step-icon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  color: var(--brand-primary);
-}
-
-.about__step-num {
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: var(--text-faint);
-}
-
-.about__step h4 {
-  font-size: var(--text-base);
-  font-weight: var(--fw-semibold);
-  letter-spacing: -0.01em;
-}
-
-.about__step p {
-  font-size: var(--text-sm);
-  line-height: 1.62;
-  color: var(--text-secondary);
-}
-
-.about__commitments {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.25rem, 2.4vw, 1.75rem);
-  overflow: hidden;
-  border: 1px solid var(--border-brand);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(ellipse 90% 70% at 100% 0%, var(--brand-primary-soft), transparent 65%),
-    var(--bg-card);
-}
-
-.about__commitments::after {
-  content: "";
-  position: absolute;
-  right: -45px;
-  bottom: -55px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--brand-primary) 18%, transparent), transparent 68%);
-  pointer-events: none;
-}
-
-.about__commitments-lead {
-  position: relative;
-  z-index: 1;
-  margin-top: 0.35rem;
-  margin-bottom: var(--space-4);
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.about__commitments ul {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about__commitments li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.about__commitments li:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.about__check {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  border: 1px solid var(--border-brand);
-  border-radius: 50%;
-  background: var(--brand-primary-soft);
-  color: var(--brand-primary);
-}
-
 /* ─── Principios ── */
 .about__principles {
   display: grid;
@@ -694,14 +527,6 @@
   .about__offer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .about__method-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about__commitments ul {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 980px) {
@@ -733,8 +558,7 @@
 }
 
 @media (max-width: 620px) {
-  .about__offer-grid,
-  .about__steps {
+  .about__offer-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -762,7 +586,6 @@
   .about__offer-item,
   .about__offer-item::after,
   .about__offer-icon,
-  .about__step,
   .about__principle,
   .about__photo {
     transition: none;

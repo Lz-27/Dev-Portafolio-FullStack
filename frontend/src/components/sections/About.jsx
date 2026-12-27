@@ -1,9 +1,9 @@
 /**
- * About — identidad, narrativa, servicios y método de trabajo.
+ * About — identidad, narrativa y servicios.
  */
 import {
-  ArrowUpRight, BrainCircuit, Check, Code2, Download, LayoutDashboard,
-  Layers, MapPin, PenTool, Rocket, Search, Server, Workflow, Zap,
+  ArrowUpRight, BrainCircuit, Code2, Download, LayoutDashboard,
+  Layers, MapPin, Server, Workflow, Zap,
 } from "lucide-react";
 import { useReveal, useRevealGroup } from "../../hooks/useReveal";
 import { useLocalTime } from "../../hooks/useLocalTime";
@@ -15,9 +15,6 @@ const ICON_MAP = {
   Code2,
   LayoutDashboard,
   Layers,
-  PenTool,
-  Rocket,
-  Search,
   Server,
   Workflow,
   Zap,
@@ -33,7 +30,6 @@ export default function About() {
   const identityRef = useReveal({ threshold: 0.12 });
   const contentRef = useReveal({ threshold: 0.1 });
   const offerRef = useRevealGroup({ threshold: 0.06 });
-  const methodRef = useRevealGroup({ threshold: 0.05 });
   const principlesRef = useRevealGroup({ threshold: 0.1 });
   const softRef = useReveal({ threshold: 0.15 });
 
@@ -190,65 +186,6 @@ export default function About() {
                 </article>
               );
             })}
-          </div>
-        </div>
-
-        {/* ── Método de trabajo ── */}
-        <div className="about__method" aria-label="Cómo trabajo" ref={methodRef}>
-          <header className="about__block-head reveal">
-            <div>
-              <span className="mono about__kicker">Método</span>
-              <h3 className="about__block-title">
-                Cómo <em className="serif">trabajo</em>
-              </h3>
-            </div>
-            <span className="mono about__block-count">
-              {String(ABOUT.proceso.length).padStart(2, "0")} fases · Sin cajas negras
-            </span>
-          </header>
-
-          <div className="about__method-grid">
-            <ol className="about__steps" role="list">
-              {ABOUT.proceso.map((step, index) => {
-                const Icon = ICON_MAP[step.icon] ?? Code2;
-
-                return (
-                  <li
-                    className="about__step reveal"
-                    key={step.title}
-                    style={{ "--i": index }}
-                  >
-                    <div className="about__step-top">
-                      <span className="about__step-icon" aria-hidden="true">
-                        <Icon size={16} strokeWidth={1.7} />
-                      </span>
-                      <span className="mono about__step-num">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h4>{step.title}</h4>
-                    <p>{step.description}</p>
-                  </li>
-                );
-              })}
-            </ol>
-
-            <aside className="about__commitments reveal" aria-label="Compromisos">
-              <span className="mono about__kicker">Compromisos</span>
-              <p className="about__commitments-lead">
-                Lo que puedes esperar en cada entrega.
-              </p>
-              <ul role="list">
-                {ABOUT.compromisos.map((item) => (
-                  <li key={item}>
-                    <span className="about__check" aria-hidden="true">
-                      <Check size={12} strokeWidth={2.4} />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </aside>
           </div>
         </div>
 

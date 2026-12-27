@@ -445,37 +445,6 @@ export const ABOUT = {
       tags: ["Automation", "Integrations", "Audit", "Roadmap"],
     },
   ],
-  proceso: [
-    {
-      title: "Descubrimiento",
-      description:
-        "Entiendo el problema, el contexto y las restricciones. Definimos alcance, prioridades y criterios de éxito antes de tocar código.",
-      icon: "Search",
-    },
-    {
-      title: "Arquitectura",
-      description:
-        "Diseño el modelo de datos, la API y la interfaz. Un plan técnico claro evita retrabajo y decisiones caras después.",
-      icon: "PenTool",
-    },
-    {
-      title: "Desarrollo",
-      description:
-        "Construyo por hitos con demos funcionales. Código revisado, documentado y testeado en cada entrega.",
-      icon: "Code2",
-    },
-    {
-      title: "Entrega & soporte",
-      description:
-        "Despliegue, documentación y acompañamiento. La solución queda en tus manos, no en una caja negra.",
-      icon: "Rocket",
-    },
-  ],
-  compromisos: [
-    "Comunicación directa, sin intermediarios",
-    "Entregas por hitos con demos funcionales",
-    "Código documentado y listo para crecer",
-  ],
   softSkills: [
     "Pensamiento analítico",
     "Resolución de problemas",
