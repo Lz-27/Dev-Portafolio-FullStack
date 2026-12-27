@@ -1,74 +1,80 @@
 /**
- * Skills Section — Categorías con barras de progreso + marquee ticker
+ * Skills — stack visual por categorías.
+ * Cada tecnología se presenta solo con su logotipo (sin nombres visibles);
+ * el nombre se conserva en aria-label/title para accesibilidad.
  */
+import {
+  BrainCircuit, Code2, Monitor, Server, Wrench,
+} from "lucide-react";
+import SectionHead from "../ui/SectionHead";
+import TechLogo from "../ui/TechLogo";
 import { useReveal, useRevealGroup } from "../../hooks/useReveal";
-import { SKILLS_CATEGORIES, TECH_TICKER } from "../../data/content";
+import { SKILLS_CATEGORIES } from "../../data/content";
 import "./Skills.css";
 
-/* ─── Skill Card ───────────────────────────────────────────────────────── */
-function SkillCard({ skill }) {
-  const ref = useReveal({ threshold: 0.4 });
+const CATEGORY_ICONS = { Code2, Monitor, Server, BrainCircuit, Wrench };
 
-  return (
-    <div 
-      className="skill-card" 
-      ref={ref}
-      style={{ "--skill-color": skill.color }}
-    >
-      <div className="skill-card__bg"></div>
-      <div className="skill-card__content">
-        <div className="skill-card__icon-wrapper">
-          <span className="skill-card__icon" aria-hidden="true">{skill.icon}</span>
-        </div>
-        <div className="skill-card__info">
-          <span className="skill-card__name">{skill.name}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
+const totalSkills = SKILLS_CATEGORIES.reduce(
+  (total, category) => total + category.skills.length,
+  0
+);
 
-/* ─── Main ──────────────────────────────────────────────────────────────── */
 export default function Skills() {
-  const headingRef  = useReveal({ threshold: 0.3 });
-  const panelRef    = useRevealGroup({ threshold: 0.05 });
-
-  // Aplanar todas las habilidades
-  const allSkills = SKILLS_CATEGORIES.flatMap(cat => cat.skills);
-
-  // Duplica el ticker para loop continuo — patrón §5.4
-  const ticker = [...TECH_TICKER, ...TECH_TICKER];
+  const headRef = useReveal({ threshold: 0.2 });
+  const matrixRef = useRevealGroup({ threshold: 0.05 });
 
   return (
-    <section id="skills" className="skills section">
+    <section id="skills" className="skills section section--surface" aria-labelledby="skills-title">
       <div className="container">
-
-        {/* Heading */}
-        <div className="section-heading" ref={headingRef}>
-          <div className="kicker">Tecnologías</div>
-          <h2>Stack Tecnológico</h2>
-          <p>Herramientas y lenguajes que domino para crear soluciones de alto impacto</p>
-        </div>
-
-        {/* Skills Panel */}
-        <div className="skills__panel" ref={panelRef}>
-          {allSkills.map((skill) => (
-            <SkillCard key={skill.name} skill={skill} />
-          ))}
-        </div>
-
-      </div>
-
-      {/* Tech Ticker Marquee — patrón §5.4 */}
-      <div className="skills__ticker-wrapper" aria-hidden="true">
-        <div className="skills__ticker">
-          <div className="marquee-track">
-            {ticker.map((tech, i) => (
-              <span key={`${tech}-${i}`} className="skills__ticker-item">
-                {tech}
+        <div className="reveal" ref={headRef}>
+          <SectionHead
+            title={
+              <span id="skills-title">
+                Herramientas para <em className="serif">resolver</em>
               </span>
-            ))}
-          </div>
+            }
+            description="Un stack elegido por criterio, no por moda. Estas son las piezas con las que diseño, construyo y despliego productos completos."
+            aside={<span className="mono skills__count">{totalSkills} tecnologías</span>}
+          />
+        </div>
+
+        <div className="skills__board" ref={matrixRef}>
+          {SKILLS_CATEGORIES.map((category) => {
+            const Icon = CATEGORY_ICONS[category.icon] ?? Code2;
+
+            return (
+              <article
+                className={`skill-group skill-group--${category.id} reveal`}
+                key={category.id}
+              >
+                <header className="skill-group__head">
+                  <span className="skill-group__icon" aria-hidden="true">
+                    <Icon size={16} strokeWidth={1.7} />
+                  </span>
+                  <h3>{category.label}</h3>
+                  <span className="skill-group__count mono" aria-hidden="true">
+                    {String(category.skills.length).padStart(2, "0")}
+                  </span>
+                </header>
+
+                <ul className="skill-group__grid" role="list">
+                  {category.skills.map((skill) => (
+                    <li key={skill.name}>
+                      <span
+                        className="tech-tile"
+                        role="img"
+                        aria-label={skill.name}
+                        title={skill.name}
+                        style={{ "--skill": skill.color }}
+                      >
+                        <TechLogo name={skill.icon} size={26} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
