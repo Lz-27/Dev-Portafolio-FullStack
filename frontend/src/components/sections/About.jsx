@@ -1,106 +1,180 @@
 /**
- * About Section — Presentación personal con highlights y soft skills
+ * About — identidad visual + narrativa + principios de trabajo.
  */
 import {
-  BrainCircuit, Code2, Download, Layers, MapPin, Zap,
+  ArrowUpRight, BrainCircuit, Code2, Download, Layers, MapPin, Zap,
 } from "lucide-react";
 import { useReveal, useRevealGroup } from "../../hooks/useReveal";
+import { useLocalTime } from "../../hooks/useLocalTime";
 import { ABOUT, PERSONAL, SOCIAL } from "../../data/content";
 import "./About.css";
 
 const ICON_MAP = { Code2, BrainCircuit, Layers, Zap };
 
 export default function About() {
-  const headingRef = useReveal({ threshold: 0.2 });
-  const textRef    = useReveal({ threshold: 0.15 });
-  const imageRef   = useReveal({ threshold: 0.1 });
-  const skillsRef  = useRevealGroup({ threshold: 0.1 });
+  const time = useLocalTime(PERSONAL.zonaHoraria);
+  const identityRef = useReveal({ threshold: 0.12 });
+  const contentRef = useReveal({ threshold: 0.1 });
+  const principlesRef = useRevealGroup({ threshold: 0.1 });
+
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <section id="about" className="about section">
+    <section id="about" className="about section" aria-labelledby="about-title">
       <div className="container">
+        <div className="about__layout">
+          {/* ── Identidad ── */}
+          <aside className="about__identity reveal reveal--left" ref={identityRef}>
+            <div className="about__portrait">
+              <div className="about__portrait-grid blueprint-grid" aria-hidden="true" />
+              <div className="about__portrait-glow" aria-hidden="true" />
 
-        {/* ── Section Heading ── */}
-        <div className="about__heading section-heading" ref={headingRef}>
-          <div className="kicker">¿Quién soy?</div>
-          <h2>{ABOUT.titulo}</h2>
-        </div>
+              <span className="about__corner about__corner--tl" aria-hidden="true" />
+              <span className="about__corner about__corner--tr" aria-hidden="true" />
+              <span className="about__corner about__corner--bl" aria-hidden="true" />
+              <span className="about__corner about__corner--br" aria-hidden="true" />
 
-        <div className="about__grid">
-          {/* ── Image / Avatar ── */}
-          <div className="about__image-col reveal" ref={imageRef}>
-            <div className="about__avatar-wrapper">
-              <div className="about__avatar-ring" aria-hidden="true" />
-              <div className="about__avatar-ring about__avatar-ring--2" aria-hidden="true" />
-              <div className="about__avatar">
-                <div className="about__avatar-placeholder" aria-hidden="true">
-                  <Code2 size={64} />
+              {PERSONAL.foto ? (
+                <img
+                  src={PERSONAL.foto}
+                  alt={`Retrato de ${PERSONAL.nombre}`}
+                  className="about__photo"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="about__monogram" aria-hidden="true">
+                  <span>IS</span>
+                  <small>Ingeniero de Sistemas</small>
                 </div>
-              </div>
-              {/* Floating badges */}
-              <div className="about__badge-float about__badge-float--tl">
-                <span>🐍</span> Python
-              </div>
-              <div className="about__badge-float about__badge-float--br">
-                <span>⚛️</span> React
+              )}
+
+              <div className="about__portrait-foot">
+                <span className="status">
+                  <span className="status__dot" aria-hidden="true" />
+                  Disponible
+                </span>
+                <span className="about__portrait-place">
+                  <MapPin size={12} aria-hidden="true" />
+                  Lima, PE
+                </span>
               </div>
             </div>
-          </div>
 
-          {/* ── Text ── */}
-          <div className="about__text reveal" ref={textRef}>
-            {ABOUT.parrafos.map((p, i) => (
-              <p key={i} className="about__paragraph">{p}</p>
-            ))}
+            <div className="about__facts">
+              <div className="about__fact">
+                <span className="mono">Enfoque</span>
+                <strong>Full Stack &amp; Data</strong>
+              </div>
+              <div className="about__fact">
+                <span className="mono">Base</span>
+                <strong>Lima, Perú</strong>
+              </div>
+              <div className="about__fact">
+                <span className="mono">Hora local</span>
+                <strong className="about__time">
+                  {time}
+                  <span>UTC-5</span>
+                </strong>
+              </div>
+            </div>
+          </aside>
 
-            {/* Strengths */}
-            <div className="about__strengths">
+          {/* ── Contenido ── */}
+          <div className="about__content reveal" ref={contentRef}>
+            <h2 id="about-title" className="about__quote">
+              La tecnología importa cuando{" "}
+              <em className="serif">resuelve algo que importa.</em>
+            </h2>
+
+            <div className="about__text">
+              {ABOUT.parrafos.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="about__strengths" aria-label="Áreas de especialidad">
               {ABOUT.fortalezas.map(({ icon, label }) => {
                 const Icon = ICON_MAP[icon] ?? Code2;
                 return (
-                  <div key={label} className="about__strength">
-                    <Icon size={20} aria-hidden="true" />
-                    <span>{label}</span>
-                  </div>
+                  <span className="about__strength" key={label}>
+                    <Icon size={15} aria-hidden="true" />
+                    {label}
+                  </span>
                 );
               })}
             </div>
 
-            {/* Location + CTA */}
-            <div className="about__footer">
-              <span className="about__location">
-                <MapPin size={16} aria-hidden="true" />
-                {PERSONAL.ubicacion}
-              </span>
+            <div className="about__offer" aria-label="Servicios y entregables">
+              <div className="about__offer-head">
+                <span className="mono">Servicios</span>
+                <span className="mono about__offer-count">
+                  {String(ABOUT.servicios.length).padStart(2, "0")} frentes
+                </span>
+              </div>
+              <div className="about__offer-grid">
+                {ABOUT.servicios.map((service) => (
+                  <div className="about__offer-item" key={service.id}>
+                    <span className="about__offer-label">{service.label}</span>
+                    <div className="about__offer-tags">
+                      {service.tags.map((tag) => (
+                        <span className="tag tag--plain" key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="about__principles" ref={principlesRef}>
+              {ABOUT.principios.map((principle) => (
+                <article className="about__principle reveal" key={principle.title}>
+                  <span className="about__principle-mark" aria-hidden="true" />
+                  <div>
+                    <h3>{principle.title}</h3>
+                    <p>{principle.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="about__actions">
               <a
                 href={PERSONAL.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary btn-shine"
-                id="about-cv-download"
+                className="btn btn-primary"
               >
                 <Download size={16} aria-hidden="true" />
                 Descargar CV
               </a>
+              <button className="btn btn-quiet" onClick={scrollToContact}>
+                Hablemos de tu proyecto
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* ── Soft Skills ── */}
-        <div className="about__soft" ref={skillsRef}>
-          <div className="about__soft-heading kicker">Habilidades blandas</div>
-          <div className="about__soft-grid">
-            {ABOUT.softSkills.map((skill, i) => (
-              <span
-                key={skill}
-                className={`about__soft-item reveal reveal-delay-${(i % 6) + 1}`}
-              >
-                {skill}
-              </span>
+        {/* ── Competencias ── */}
+        <div className="about__soft">
+          <span className="mono">Competencias</span>
+          <ul className="about__soft-list" role="list">
+            {ABOUT.softSkills.map((skill) => (
+              <li key={skill}>{skill}</li>
             ))}
-          </div>
+          </ul>
+          <a
+            href={SOCIAL.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-arrow about__linkedin"
+          >
+            LinkedIn
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
         </div>
-
       </div>
     </section>
   );

@@ -1,15 +1,17 @@
 /**
  * App.jsx — Orquestador principal
  * Provider tree: ThemeProvider → BrowserRouter → App UI
- * Patrón: TECHNICAL_GUIDE.md §3.1
  */
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Navbar  from "./components/layout/Navbar";
-import Footer  from "./components/layout/Footer";
-import Hero    from "./components/sections/Hero";
-import About   from "./components/sections/About";
-import Skills  from "./components/sections/Skills";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import ScrollProgress from "./components/ui/ScrollProgress";
+import StackStrip from "./components/ui/StackStrip";
+import Hero from "./components/sections/Hero";
+import About from "./components/sections/About";
+import Process from "./components/sections/Process";
+import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
 import Certifications from "./components/sections/Certifications";
 import Timeline from "./components/sections/Timeline";
@@ -19,9 +21,11 @@ import "./index.css";
 /** Página principal — portafolio público */
 function HomePage() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Hero />
+      <StackStrip />
       <About />
+      <Process />
       <Skills />
       <Projects />
       <Certifications />
@@ -34,21 +38,13 @@ function HomePage() {
 /** Página 404 */
 function NotFound() {
   return (
-    <main style={{
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      minHeight: "60vh",
-      gap: "1rem",
-      textAlign: "center",
-      padding: "2rem",
-    }}>
-      <h1 style={{ fontSize: "6rem", lineHeight: 1, color: "var(--brand-primary)" }}>404</h1>
-      <p style={{ color: "var(--text-secondary)", fontSize: "1.125rem" }}>
-        Esta página no existe.
-      </p>
-      <a href="/" className="btn btn-primary btn-shine">Volver al inicio</a>
+    <main id="main" className="not-found" tabIndex={-1}>
+      <div className="container not-found__inner">
+        <span className="mono not-found__code">Error 404</span>
+        <h1>Esta página <em className="serif">no existe.</em></h1>
+        <p>Puede que el enlace haya cambiado o que nunca haya estado aquí.</p>
+        <a href="/" className="btn btn-primary">Volver al inicio</a>
+      </div>
     </main>
   );
 }
@@ -58,6 +54,10 @@ export default function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
+        <a className="skip-link" href="#main">Saltar al contenido</a>
+        <ScrollProgress />
+        <div className="page-atmosphere" aria-hidden="true" />
+
         <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />
