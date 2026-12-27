@@ -118,14 +118,6 @@ export const SKILLS_CATEGORIES = [
   },
 ];
 
-// Marquee de tecnologías
-export const TECH_TICKER = [
-  "Python", "React", "FastAPI", "TensorFlow", "Node.js",
-  "PostgreSQL", "Docker", "TypeScript", "PyTorch", "Django",
-  "MongoDB", "AWS", "Git", "OpenCV", "Pandas", "NumPy",
-  "Scikit-Learn", "Next.js", "GraphQL", "Redis",
-];
-
 // ─── PROCESS ──────────────────────────────────────────────────────────────────
 
 export const PROCESS = [
