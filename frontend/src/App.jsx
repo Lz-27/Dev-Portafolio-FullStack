@@ -13,7 +13,6 @@ import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
 import Certifications from "./components/sections/Certifications";
-import Timeline from "./components/sections/Timeline";
 import Contact from "./components/sections/Contact";
 import "./index.css";
 
@@ -27,7 +26,6 @@ function HomePage() {
       <Skills />
       <Projects />
       <Certifications />
-      <Timeline />
       <Contact />
     </main>
   );

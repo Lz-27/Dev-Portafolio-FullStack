@@ -40,7 +40,6 @@ export const NAV_LINKS = [
   { href: "#about",    label: "Sobre mí" },
   { href: "#skills",   label: "Stack" },
   { href: "#projects", label: "Proyectos" },
-  { href: "#timeline", label: "Experiencia" },
   { href: "#contact",  label: "Contacto" },
 ];
 
@@ -342,51 +341,6 @@ export const PROJECTS = [
     github: "https://github.com/tu-usuario/proyecto",
     demo: null,
     destacado: false,
-  },
-];
-
-// ─── TIMELINE ─────────────────────────────────────────────────────────────────
-
-export const TIMELINE = [
-  {
-    id: 1,
-    tipo: "trabajo",
-    titulo: "Full Stack Developer",
-    empresa: "Tu Empresa Actual",
-    periodo: "2024 — Presente",
-    descripcion:
-      "Desarrollo de aplicaciones web con React y FastAPI. Implementación de pipelines de datos y modelos ML en producción.",
-    tecnologias: ["React", "FastAPI", "Python", "PostgreSQL"],
-  },
-  {
-    id: 2,
-    tipo: "trabajo",
-    titulo: "Data Analyst",
-    empresa: "Empresa Anterior",
-    periodo: "2022 — 2024",
-    descripcion:
-      "Análisis de datos de negocio, creación de dashboards y modelos predictivos para optimizar decisiones estratégicas.",
-    tecnologias: ["Python", "Pandas", "Power BI", "SQL"],
-  },
-  {
-    id: 3,
-    tipo: "educacion",
-    titulo: "Ingeniería de Sistemas",
-    empresa: "Universidad Nacional",
-    periodo: "2018 — 2023",
-    descripcion:
-      "Graduado con honores. Especialización en Ciencia de Datos e Inteligencia Artificial. Tesis sobre predicción de series temporales con Deep Learning.",
-    tecnologias: ["Algorithms", "Machine Learning", "Software Engineering"],
-  },
-  {
-    id: 4,
-    tipo: "educacion",
-    titulo: "Certificación Data Science",
-    empresa: "DataCamp",
-    periodo: "2022",
-    descripcion:
-      "Professional Data Scientist Certificate. Cubre estadística, machine learning, deep learning y visualización de datos.",
-    tecnologias: ["Python", "ML", "Statistics", "Deep Learning"],
   },
 ];
 
