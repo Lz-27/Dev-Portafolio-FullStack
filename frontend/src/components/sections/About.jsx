@@ -1,21 +1,37 @@
 /**
- * About — identidad visual + narrativa + principios de trabajo.
+ * About — identidad, narrativa y servicios.
  */
 import {
-  ArrowUpRight, BrainCircuit, Code2, Download, Layers, MapPin, Zap,
+  ArrowUpRight, BrainCircuit, Code2, Download, LayoutDashboard,
+  Layers, MapPin, Server, Workflow, Zap,
 } from "lucide-react";
 import { useReveal, useRevealGroup } from "../../hooks/useReveal";
 import { useLocalTime } from "../../hooks/useLocalTime";
 import { ABOUT, PERSONAL, SOCIAL } from "../../data/content";
 import "./About.css";
 
-const ICON_MAP = { Code2, BrainCircuit, Layers, Zap };
+const ICON_MAP = {
+  BrainCircuit,
+  Code2,
+  LayoutDashboard,
+  Layers,
+  Server,
+  Workflow,
+  Zap,
+};
+
+const TOTAL_DELIVERABLES = ABOUT.servicios.reduce(
+  (total, service) => total + service.tags.length,
+  0
+);
 
 export default function About() {
   const time = useLocalTime(PERSONAL.zonaHoraria);
   const identityRef = useReveal({ threshold: 0.12 });
   const contentRef = useReveal({ threshold: 0.1 });
+  const offerRef = useRevealGroup({ threshold: 0.06 });
   const principlesRef = useRevealGroup({ threshold: 0.1 });
+  const softRef = useReveal({ threshold: 0.15 });
 
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -83,6 +99,8 @@ export default function About() {
 
           {/* ── Contenido ── */}
           <div className="about__content reveal" ref={contentRef}>
+            <span className="mono about__eyebrow">Sobre mí</span>
+
             <h2 id="about-title" className="about__quote">
               La tecnología importa cuando{" "}
               <em className="serif">resuelve algo que importa.</em>
@@ -106,39 +124,6 @@ export default function About() {
               })}
             </div>
 
-            <div className="about__offer" aria-label="Servicios y entregables">
-              <div className="about__offer-head">
-                <span className="mono">Servicios</span>
-                <span className="mono about__offer-count">
-                  {String(ABOUT.servicios.length).padStart(2, "0")} frentes
-                </span>
-              </div>
-              <div className="about__offer-grid">
-                {ABOUT.servicios.map((service) => (
-                  <div className="about__offer-item" key={service.id}>
-                    <span className="about__offer-label">{service.label}</span>
-                    <div className="about__offer-tags">
-                      {service.tags.map((tag) => (
-                        <span className="tag tag--plain" key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="about__principles" ref={principlesRef}>
-              {ABOUT.principios.map((principle) => (
-                <article className="about__principle reveal" key={principle.title}>
-                  <span className="about__principle-mark" aria-hidden="true" />
-                  <div>
-                    <h3>{principle.title}</h3>
-                    <p>{principle.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
             <div className="about__actions">
               <a
                 href={PERSONAL.cv}
@@ -157,8 +142,72 @@ export default function About() {
           </div>
         </div>
 
+        {/* ── Servicios y entregables ── */}
+        <div className="about__offer" aria-label="Servicios y entregables" ref={offerRef}>
+          <header className="about__block-head reveal">
+            <div>
+              <span className="mono about__kicker">Servicios</span>
+              <h3 className="about__block-title">
+                Qué puedo <em className="serif">construir contigo</em>
+              </h3>
+            </div>
+            <span className="mono about__block-count">
+              {String(ABOUT.servicios.length).padStart(2, "0")} frentes ·{" "}
+              {TOTAL_DELIVERABLES} entregables
+            </span>
+          </header>
+
+          <div className="about__offer-grid">
+            {ABOUT.servicios.map((service, index) => {
+              const Icon = ICON_MAP[service.icon] ?? Code2;
+
+              return (
+                <article
+                  className="about__offer-item reveal"
+                  key={service.id}
+                  style={{ "--i": index }}
+                >
+                  <div className="about__offer-top">
+                    <span className="about__offer-icon" aria-hidden="true">
+                      <Icon size={18} strokeWidth={1.6} />
+                    </span>
+                    <span className="mono about__offer-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <h4 className="about__offer-label">{service.label}</h4>
+
+                  <div className="about__offer-tags">
+                    {service.tags.map((tag) => (
+                      <span className="tag tag--plain" key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── Principios ── */}
+        <div className="about__principles" ref={principlesRef}>
+          {ABOUT.principios.map((principle, index) => (
+            <article
+              className="about__principle reveal"
+              key={principle.title}
+              style={{ "--i": index }}
+            >
+              <span className="mono about__principle-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{principle.title}</h3>
+              <p>{principle.text}</p>
+            </article>
+          ))}
+        </div>
+
         {/* ── Competencias ── */}
-        <div className="about__soft">
+        <div className="about__soft reveal" ref={softRef}>
           <span className="mono">Competencias</span>
           <ul className="about__soft-list" role="list">
             {ABOUT.softSkills.map((skill) => (

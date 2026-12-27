@@ -10,11 +10,9 @@ import ScrollProgress from "./components/ui/ScrollProgress";
 import StackStrip from "./components/ui/StackStrip";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
-import Process from "./components/sections/Process";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
 import Certifications from "./components/sections/Certifications";
-import Timeline from "./components/sections/Timeline";
 import Contact from "./components/sections/Contact";
 import "./index.css";
 
@@ -25,11 +23,9 @@ function HomePage() {
       <Hero />
       <StackStrip />
       <About />
-      <Process />
       <Skills />
       <Projects />
       <Certifications />
-      <Timeline />
       <Contact />
     </main>
   );

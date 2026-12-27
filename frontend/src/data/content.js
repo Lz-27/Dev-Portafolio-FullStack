@@ -40,7 +40,6 @@ export const NAV_LINKS = [
   { href: "#about",    label: "Sobre mí" },
   { href: "#skills",   label: "Stack" },
   { href: "#projects", label: "Proyectos" },
-  { href: "#timeline", label: "Experiencia" },
   { href: "#contact",  label: "Contacto" },
 ];
 
@@ -113,44 +112,36 @@ export const SKILLS_CATEGORIES = [
       { name: "Redis",      icon: "redis",      color: "#DC382D" },
       { name: "Docker",     icon: "docker",     color: "#2496ED" },
       { name: "Git",        icon: "git",        color: "#F05032" },
+      { name: "GitHub",     icon: "github",     color: "#94A3B8" },
       { name: "AWS",        icon: "aws",        color: "#FF9900" },
+      { name: "SQLite",     icon: "sqlite",     color: "#4AA6D8" },
     ],
   },
-];
-
-// ─── PROCESS ──────────────────────────────────────────────────────────────────
-
-export const PROCESS = [
   {
-    title: "Descubrimiento",
-    description:
-      "Entiendo el problema, el contexto y las restricciones. Definimos alcance, prioridades y criterios de éxito antes de tocar código.",
-    icon: "Search",
+    id: "env",
+    label: "Entorno & redes",
+    icon: "Terminal",
+    skills: [
+      { name: "Kali Linux",          icon: "kali",     color: "#557C93" },
+      { name: "Cisco Packet Tracer", icon: "cisco",    color: "#1BA0D7" },
+      { name: "VS Code",             icon: "vscode",   color: "#007ACC" },
+      { name: "Apache NetBeans",     icon: "netbeans", color: "#1B6AC6" },
+      { name: "IntelliJ IDEA",       icon: "intellij", color: "#FE315D" },
+    ],
   },
   {
-    title: "Arquitectura",
-    description:
-      "Diseño el modelo de datos, la API y la interfaz. Un plan técnico claro evita retrabajo y decisiones caras después.",
-    icon: "PenTool",
+    id: "ai",
+    label: "IA & copilotos",
+    icon: "Bot",
+    skills: [
+      { name: "OpenCode",       icon: "opencode",    color: "#F97316" },
+      { name: "Claude",         icon: "claude",      color: "#D97757" },
+      { name: "Claude Code",    icon: "claudecode",  color: "#D97757" },
+      { name: "GitHub Copilot", icon: "copilot",     color: "#8B5CF6" },
+      { name: "DeepSeek",       icon: "deepseek",    color: "#4D6BFE" },
+      { name: "Antigravity",    icon: "antigravity", color: "#4285F4" },
+    ],
   },
-  {
-    title: "Desarrollo",
-    description:
-      "Construyo por hitos con demos funcionales. Código revisado, documentado y testeado en cada entrega.",
-    icon: "Code2",
-  },
-  {
-    title: "Entrega & soporte",
-    description:
-      "Despliegue, documentación y acompañamiento. La solución queda en tus manos, no en una caja negra.",
-    icon: "Rocket",
-  },
-];
-
-export const COMMITMENTS = [
-  "Comunicación directa, sin intermediarios",
-  "Entregas por hitos con demos funcionales",
-  "Código documentado y listo para crecer",
 ];
 
 // ─── CERTIFICATIONS ───────────────────────────────────────────────────────────
@@ -353,51 +344,6 @@ export const PROJECTS = [
   },
 ];
 
-// ─── TIMELINE ─────────────────────────────────────────────────────────────────
-
-export const TIMELINE = [
-  {
-    id: 1,
-    tipo: "trabajo",
-    titulo: "Full Stack Developer",
-    empresa: "Tu Empresa Actual",
-    periodo: "2024 — Presente",
-    descripcion:
-      "Desarrollo de aplicaciones web con React y FastAPI. Implementación de pipelines de datos y modelos ML en producción.",
-    tecnologias: ["React", "FastAPI", "Python", "PostgreSQL"],
-  },
-  {
-    id: 2,
-    tipo: "trabajo",
-    titulo: "Data Analyst",
-    empresa: "Empresa Anterior",
-    periodo: "2022 — 2024",
-    descripcion:
-      "Análisis de datos de negocio, creación de dashboards y modelos predictivos para optimizar decisiones estratégicas.",
-    tecnologias: ["Python", "Pandas", "Power BI", "SQL"],
-  },
-  {
-    id: 3,
-    tipo: "educacion",
-    titulo: "Ingeniería de Sistemas",
-    empresa: "Universidad Nacional",
-    periodo: "2018 — 2023",
-    descripcion:
-      "Graduado con honores. Especialización en Ciencia de Datos e Inteligencia Artificial. Tesis sobre predicción de series temporales con Deep Learning.",
-    tecnologias: ["Algorithms", "Machine Learning", "Software Engineering"],
-  },
-  {
-    id: 4,
-    tipo: "educacion",
-    titulo: "Certificación Data Science",
-    empresa: "DataCamp",
-    periodo: "2022",
-    descripcion:
-      "Professional Data Scientist Certificate. Cubre estadística, machine learning, deep learning y visualización de datos.",
-    tecnologias: ["Python", "ML", "Statistics", "Deep Learning"],
-  },
-];
-
 // ─── ABOUT ────────────────────────────────────────────────────────────────────
 
 export const ABOUT = {
@@ -430,21 +376,25 @@ export const ABOUT = {
   servicios: [
     {
       id: "web",
+      icon: "LayoutDashboard",
       label: "Desarrollo web",
       tags: ["SPA / SSR", "Design system", "Testing", "Deploy"],
     },
     {
       id: "backend",
+      icon: "Server",
       label: "APIs & backend",
       tags: ["REST API", "Auth JWT", "PostgreSQL", "Docker"],
     },
     {
       id: "data",
+      icon: "BrainCircuit",
       label: "Data & IA",
       tags: ["ETL", "ML models", "Dashboards", "MLOps"],
     },
     {
       id: "automation",
+      icon: "Workflow",
       label: "Automatización",
       tags: ["Automation", "Integrations", "Audit", "Roadmap"],
     },

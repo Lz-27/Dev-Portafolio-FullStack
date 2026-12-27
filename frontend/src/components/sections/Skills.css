@@ -33,8 +33,19 @@
 }
 
 .skill-group--data,
-.skill-group--tools {
+.skill-group--tools,
+.skill-group--env,
+.skill-group--ai {
   grid-column: span 6;
+}
+
+/* El grupo de herramientas concentra más logos: ajuste para una fila completa. */
+.skill-group--tools .skill-group__grid {
+  gap: 0.6rem;
+}
+
+.skill-group--tools .tech-tile {
+  width: clamp(40px, 4vw, 50px);
 }
 
 .skill-group:hover {
@@ -128,8 +139,14 @@
 @media (max-width: 1080px) {
   .skill-group,
   .skill-group--data,
-  .skill-group--tools {
+  .skill-group--tools,
+  .skill-group--env,
+  .skill-group--ai {
     grid-column: span 6;
+  }
+
+  .skill-group--ai {
+    grid-column: span 12;
   }
 }
 
