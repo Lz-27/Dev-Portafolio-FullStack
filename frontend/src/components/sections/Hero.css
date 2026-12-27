@@ -419,6 +419,12 @@
 }
 
 /* ─── Logos flotantes ── */
+.hero__stage {
+  position: relative;
+  width: 100%;
+  max-width: 432px;
+}
+
 .hero__chip {
   position: absolute;
   z-index: 3;
@@ -455,19 +461,44 @@
     var(--shadow-lg);
 }
 
-.hero__chip--py {
-  top: 7%;
-  left: -7%;
+.hero__chip--claudecode {
+  top: -26px;
+  left: 7%;
 }
 
-.hero__chip--rx {
-  top: 15%;
-  right: -8%;
+.hero__chip--deepseek {
+  top: -30px;
+  right: 13%;
 }
 
-.hero__chip--tf {
-  bottom: 9%;
-  right: -4%;
+.hero__chip--docker {
+  top: 22%;
+  left: -28px;
+}
+
+.hero__chip--github {
+  top: 19%;
+  right: -28px;
+}
+
+.hero__chip--python {
+  top: 63%;
+  left: -34px;
+}
+
+.hero__chip--react {
+  bottom: -26px;
+  left: 8%;
+}
+
+.hero__chip--aws {
+  top: 61%;
+  right: -34px;
+}
+
+.hero__chip--postgres {
+  bottom: -30px;
+  right: 11%;
 }
 
 /* ─── Scroll cue ── */
@@ -528,10 +559,6 @@
 
   .hero__orbit--one { width: 430px; height: 430px; }
   .hero__orbit--two { width: 320px; height: 320px; }
-
-  .hero__chip--py { left: -2%; }
-  .hero__chip--rx { right: 4%; }
-  .hero__chip--tf { right: 8%; }
 }
 
 @media (max-width: 860px) {
