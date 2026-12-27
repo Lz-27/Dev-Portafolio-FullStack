@@ -2,6 +2,8 @@
 
 Plataforma web profesional desacoplada para presentación de perfil de ingeniería, proyectos de software, acreditaciones técnicas y canal directo de contacto. Diseñada bajo una arquitectura cliente-servidor moderna con frontend en **React 19 / Vite** y backend API en **FastAPI (Python)**.
 
+<img width="1916" height="1031" alt="Captura de pantalla 2026-12-26 221444" src="https://github.com/user-attachments/assets/2ea61191-1922-4d28-bbf1-45603a72639c" />
+
 ---
 
 ## 🏛️ Arquitectura General del Sistema
