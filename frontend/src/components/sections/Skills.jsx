@@ -4,7 +4,7 @@
  * el nombre se conserva en aria-label/title para accesibilidad.
  */
 import {
-  BrainCircuit, Code2, Monitor, Server, Wrench,
+  Bot, BrainCircuit, Code2, Monitor, Server, Terminal, Wrench,
 } from "lucide-react";
 import SectionHead from "../ui/SectionHead";
 import TechLogo from "../ui/TechLogo";
@@ -12,7 +12,9 @@ import { useReveal, useRevealGroup } from "../../hooks/useReveal";
 import { SKILLS_CATEGORIES } from "../../data/content";
 import "./Skills.css";
 
-const CATEGORY_ICONS = { Code2, Monitor, Server, BrainCircuit, Wrench };
+const CATEGORY_ICONS = {
+  Bot, BrainCircuit, Code2, Monitor, Server, Terminal, Wrench,
+};
 
 const totalSkills = SKILLS_CATEGORIES.reduce(
   (total, category) => total + category.skills.length,
