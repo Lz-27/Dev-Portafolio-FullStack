@@ -118,41 +118,6 @@ export const SKILLS_CATEGORIES = [
   },
 ];
 
-// ─── PROCESS ──────────────────────────────────────────────────────────────────
-
-export const PROCESS = [
-  {
-    title: "Descubrimiento",
-    description:
-      "Entiendo el problema, el contexto y las restricciones. Definimos alcance, prioridades y criterios de éxito antes de tocar código.",
-    icon: "Search",
-  },
-  {
-    title: "Arquitectura",
-    description:
-      "Diseño el modelo de datos, la API y la interfaz. Un plan técnico claro evita retrabajo y decisiones caras después.",
-    icon: "PenTool",
-  },
-  {
-    title: "Desarrollo",
-    description:
-      "Construyo por hitos con demos funcionales. Código revisado, documentado y testeado en cada entrega.",
-    icon: "Code2",
-  },
-  {
-    title: "Entrega & soporte",
-    description:
-      "Despliegue, documentación y acompañamiento. La solución queda en tus manos, no en una caja negra.",
-    icon: "Rocket",
-  },
-];
-
-export const COMMITMENTS = [
-  "Comunicación directa, sin intermediarios",
-  "Entregas por hitos con demos funcionales",
-  "Código documentado y listo para crecer",
-];
-
 // ─── CERTIFICATIONS ───────────────────────────────────────────────────────────
 
 export const CERT_CATEGORIES = [
@@ -430,24 +395,59 @@ export const ABOUT = {
   servicios: [
     {
       id: "web",
+      icon: "LayoutDashboard",
       label: "Desarrollo web",
       tags: ["SPA / SSR", "Design system", "Testing", "Deploy"],
     },
     {
       id: "backend",
+      icon: "Server",
       label: "APIs & backend",
       tags: ["REST API", "Auth JWT", "PostgreSQL", "Docker"],
     },
     {
       id: "data",
+      icon: "BrainCircuit",
       label: "Data & IA",
       tags: ["ETL", "ML models", "Dashboards", "MLOps"],
     },
     {
       id: "automation",
+      icon: "Workflow",
       label: "Automatización",
       tags: ["Automation", "Integrations", "Audit", "Roadmap"],
     },
+  ],
+  proceso: [
+    {
+      title: "Descubrimiento",
+      description:
+        "Entiendo el problema, el contexto y las restricciones. Definimos alcance, prioridades y criterios de éxito antes de tocar código.",
+      icon: "Search",
+    },
+    {
+      title: "Arquitectura",
+      description:
+        "Diseño el modelo de datos, la API y la interfaz. Un plan técnico claro evita retrabajo y decisiones caras después.",
+      icon: "PenTool",
+    },
+    {
+      title: "Desarrollo",
+      description:
+        "Construyo por hitos con demos funcionales. Código revisado, documentado y testeado en cada entrega.",
+      icon: "Code2",
+    },
+    {
+      title: "Entrega & soporte",
+      description:
+        "Despliegue, documentación y acompañamiento. La solución queda en tus manos, no en una caja negra.",
+      icon: "Rocket",
+    },
+  ],
+  compromisos: [
+    "Comunicación directa, sin intermediarios",
+    "Entregas por hitos con demos funcionales",
+    "Código documentado y listo para crecer",
   ],
   softSkills: [
     "Pensamiento analítico",
