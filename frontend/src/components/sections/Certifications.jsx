@@ -1,147 +1,233 @@
 /**
- * Certifications Section — Galería filtrable con modal de detalles
+ * Certifications — credenciales con igual jerarquía visual.
+ * Grid uniforme: cada certificado ocupa una tarjeta con el mismo peso,
+ * media 4:3 (imagen real o portada tipográfica) y acceso a detalle/credencial.
  */
-import { useState } from "react";
-import { Award, ExternalLink, X } from "lucide-react";
-import { useReveal, useRevealGroup } from "../../hooks/useReveal";
-import { CERTIFICATIONS } from "../../data/content";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Award, BadgeCheck, ExternalLink } from "lucide-react";
+import SectionHead from "../ui/SectionHead";
+import Modal from "../ui/Modal";
+import { useReveal } from "../../hooks/useReveal";
+import { CERTIFICATIONS, CERT_CATEGORIES } from "../../data/content";
 import "./Certifications.css";
 
-/* ─── Cert Modal ─────────────────────────────────────────────────────────── */
-function CertModal({ cert, onClose }) {
-  if (!cert) return null;
-
+function CertMedia({ cert, variant = "card" }) {
   return (
-    <div className="cert-modal-backdrop" onClick={onClose}>
-      <div className="cert-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="cert-modal__close" onClick={onClose} aria-label="Cerrar">
-          <X size={22} />
-        </button>
-        <div className="cert-modal__layout">
-          {/* Izquierda: imagen o placeholder */}
-          <div className="cert-modal__left">
-            {cert.imagen ? (
-              <img src={cert.imagen} alt={`Certificado: ${cert.titulo}`} className="cert-modal__img" />
-            ) : (
-              <div className="cert-modal__img-placeholder">
-                <Award size={72} strokeWidth={1.2} aria-hidden="true" />
-                <span className="cert-modal__placeholder-label">{cert.emisor}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Derecha: info */}
-          <div className="cert-modal__right">
-            <div className="cert-modal__meta">
-              <span className="cert-card__category">{cert.categoriaLabel}</span>
-              <span className="cert-modal__year">{cert.fecha}</span>
-            </div>
-            <h2 className="cert-modal__title">{cert.titulo}</h2>
-            <p className="cert-modal__emisor">Emitido por <strong>{cert.emisor}</strong></p>
-            <p className="cert-modal__desc">{cert.descripcion}</p>
-
-            <div className="cert-modal__skills">
-              {cert.habilidades.map((h) => (
-                <span key={h} className="badge">{h}</span>
-              ))}
-            </div>
-
-            {cert.credencial && (
-              <div className="cert-modal__actions">
-                <a
-                  href={cert.credencial}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-modal__btn"
-                >
-                  Ver Credencial <ExternalLink size={16} />
-                </a>
-              </div>
-            )}
-          </div>
+    <div className={`cert-media cert-media--${variant}`}>
+      {cert.imagen ? (
+        <img
+          src={cert.imagen}
+          alt={`Certificado: ${cert.titulo}`}
+          className="cert-media__image"
+          loading="lazy"
+        />
+      ) : (
+        <div className="cert-media__cover" aria-hidden="true">
+          <span className="cert-media__grid blueprint-grid" />
+          <span className="cert-media__glow" />
+          <span className="cert-media__seal">
+            <Award size={22} strokeWidth={1.4} />
+          </span>
+          <span className="cert-media__issuer">{cert.emisor}</span>
+          <span className="cert-media__title">{cert.titulo}</span>
+          <span className="cert-media__year">{cert.fecha}</span>
         </div>
-      </div>
+      )}
     </div>
   );
 }
 
-/* ─── Cert Card ──────────────────────────────────────────────────────────── */
-function CertCard({ cert, index, onClick }) {
-  const ref = useReveal({ threshold: 0.15 });
+function CertCard({ cert, index, onOpen }) {
   return (
-    <article
-      className={`cert-card reveal reveal-delay-${(index % 3) + 1}`}
-      ref={ref}
-      onClick={() => onClick(cert)}
-      aria-label={cert.titulo}
-    >
-      {/* Thumbnail */}
-      <div className="cert-card__thumb">
-        {cert.imagen ? (
-          <img src={cert.imagen} alt={cert.titulo} className="cert-card__thumb-img" />
-        ) : (
-          <div className="cert-card__thumb-placeholder">
-            <Award size={36} strokeWidth={1.2} aria-hidden="true" />
-          </div>
-        )}
-        <div className="cert-card__thumb-overlay" aria-hidden="true">
-          <span className="cert-card__thumb-cta">Ver detalle</span>
-        </div>
+    <article className="cert-card" style={{ "--i": index }}>
+      <div className="cert-card__media">
+        <button
+          type="button"
+          className="cert-card__media-btn"
+          onClick={() => onOpen(cert)}
+          aria-label={`Ver detalles de ${cert.titulo}`}
+        >
+          <CertMedia cert={cert} />
+          <span className="cert-card__index mono" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="cert-card__badge">
+            <BadgeCheck size={12} aria-hidden="true" />
+            Verificada
+          </span>
+          <span className="cert-card__open" aria-hidden="true">
+            <ArrowUpRight size={16} />
+          </span>
+        </button>
       </div>
 
-      {/* Body */}
       <div className="cert-card__body">
-        <div className="cert-card__header">
-          <span className="cert-card__category">{cert.categoriaLabel}</span>
-          <span className="cert-card__year">{cert.fecha}</span>
+        <div className="cert-card__meta">
+          <span className="tag tag--accent">{cert.categoriaLabel}</span>
+          <span className="mono cert-card__year">{cert.fecha}</span>
         </div>
+
         <h3 className="cert-card__title">{cert.titulo}</h3>
-        <p className="cert-card__emisor">{cert.emisor}</p>
+        <p className="cert-card__issuer">
+          Emitido por <strong>{cert.emisor}</strong>
+        </p>
+        <p className="cert-card__description">{cert.descripcion}</p>
+
         <div className="cert-card__skills">
-          {cert.habilidades.slice(0, 3).map((h) => (
-            <span key={h} className="badge">{h}</span>
+          {cert.habilidades.map((skill) => (
+            <span className="tag tag--plain" key={skill}>{skill}</span>
           ))}
+        </div>
+
+        <div className="cert-card__actions">
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => onOpen(cert)}
+          >
+            Ver detalle
+          </button>
+          {cert.credencial ? (
+            <a
+              href={cert.credencial}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-arrow"
+            >
+              Credencial
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
       </div>
     </article>
   );
 }
 
-/* ─── Main ───────────────────────────────────────────────────────────────── */
+function CertModal({ cert, onClose }) {
+  return (
+    <Modal
+      open={Boolean(cert)}
+      onClose={onClose}
+      title={cert?.titulo ?? "Certificación"}
+      className="cert-modal"
+    >
+      {cert ? (
+        <div className="cert-modal__layout">
+          <div className="cert-modal__media">
+            <CertMedia cert={cert} variant="modal" />
+          </div>
+
+          <div className="cert-modal__content">
+            <div className="cert-modal__meta">
+              <span className="tag tag--accent">{cert.categoriaLabel}</span>
+              <span className="mono">{cert.fecha}</span>
+            </div>
+
+            <h3 className="cert-modal__title">{cert.titulo}</h3>
+            <p className="cert-modal__issuer">
+              Emitido por <strong>{cert.emisor}</strong>
+            </p>
+            <p className="cert-modal__description">{cert.descripcion}</p>
+
+            <div className="cert-modal__skills">
+              <span className="mono cert-modal__label">Competencias</span>
+              <div className="cert-modal__tags">
+                {cert.habilidades.map((skill) => (
+                  <span className="tag tag--plain" key={skill}>{skill}</span>
+                ))}
+              </div>
+            </div>
+
+            {cert.credencial ? (
+              <div className="cert-modal__actions">
+                <a
+                  href={cert.credencial}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  Ver credencial
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+    </Modal>
+  );
+}
+
 export default function Certifications() {
-  const [selectedCert, setSelectedCert] = useState(null);
-  const headingRef = useReveal({ threshold: 0.2 });
-  const gridRef    = useRevealGroup({ threshold: 0.05 });
+  const [filter, setFilter] = useState("all");
+  const [selected, setSelected] = useState(null);
+  const gridRef = useReveal({ threshold: 0.04 });
+
+  const filters = useMemo(
+    () =>
+      CERT_CATEGORIES.map((category) => ({
+        ...category,
+        count:
+          category.id === "all"
+            ? CERTIFICATIONS.length
+            : CERTIFICATIONS.filter((cert) => cert.categoria === category.id).length,
+      })).filter((category) => category.count > 0),
+    []
+  );
+
+  const filtered = useMemo(
+    () =>
+      filter === "all"
+        ? CERTIFICATIONS
+        : CERTIFICATIONS.filter((cert) => cert.categoria === filter),
+    [filter]
+  );
 
   return (
-    <section id="certifications" className="certifications section">
+    <section
+      id="certifications"
+      className="certifications section section--surface"
+      aria-labelledby="certifications-title"
+    >
       <div className="container">
-
-        {/* Heading */}
-        <div className="section-heading" ref={headingRef}>
-          <div className="kicker">Formación</div>
-          <h2>Certificaciones</h2>
-          <p>Credenciales que validan mi conocimiento técnico y compromiso con el aprendizaje continuo</p>
-        </div>
-
-        {/* Grid */}
-        <div className="certs__grid" ref={gridRef}>
-          {CERTIFICATIONS.length > 0 ? (
-            CERTIFICATIONS.map((cert, i) => (
-              <CertCard key={cert.id} cert={cert} index={i} onClick={setSelectedCert} />
-            ))
-          ) : (
-            <div className="certs__empty">
-              <Award size={40} aria-hidden="true" />
-              <p>No hay certificaciones en esta categoría</p>
+        <SectionHead
+          title={
+            <span id="certifications-title">
+              Aprendizaje <em className="serif">verificable</em>
+            </span>
+          }
+          description="Formación continua con credenciales que puedo mostrar. Cada certificado respalda una herramienta o una forma de pensar."
+          aside={
+            <div className="certs__filters" role="group" aria-label="Filtrar certificaciones">
+              {filters.map((category) => (
+                <button
+                  key={category.id}
+                  className={`filter${filter === category.id ? " is-active" : ""}`}
+                  onClick={() => setFilter(category.id)}
+                  aria-pressed={filter === category.id}
+                >
+                  {category.label}
+                  <span className="filter__count">{category.count}</span>
+                </button>
+              ))}
             </div>
-          )}
-        </div>
+          }
+        />
 
+        <div className="certs__grid reveal" ref={gridRef}>
+          {filtered.map((cert, index) => (
+            <CertCard
+              key={cert.id}
+              cert={cert}
+              index={index}
+              onOpen={setSelected}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Modal */}
-      <CertModal cert={selectedCert} onClose={() => setSelectedCert(null)} />
+      <CertModal cert={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
