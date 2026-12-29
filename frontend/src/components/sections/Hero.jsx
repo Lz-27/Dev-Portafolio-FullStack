@@ -12,6 +12,17 @@ import "./Hero.css";
 
 const CONSOLE_LABELS = ["años", "proyectos", "certificados"];
 
+const FLOATING_TECHS = [
+  { name: "claudecode", label: "Claude Code", color: "#D97757", modifier: "claudecode", anim: "float-anim", delay: "0s" },
+  { name: "deepseek",   label: "DeepSeek",    color: "#4D6BFE", modifier: "deepseek",   anim: "float-alt",  delay: "0.7s" },
+  { name: "docker",     label: "Docker",      color: "#2496ED", modifier: "docker",     anim: "float-anim", delay: "1.4s" },
+  { name: "github",     label: "GitHub",      color: "#94A3B8", modifier: "github",     anim: "float-alt",  delay: "0.3s" },
+  { name: "python",     label: "Python",      color: "#3776AB", modifier: "python",     anim: "float-alt",  delay: "1s" },
+  { name: "react",      label: "React",       color: "#61DAFB", modifier: "react",      anim: "float-anim", delay: "0.6s" },
+  { name: "aws",        label: "AWS",         color: "#FF9900", modifier: "aws",        anim: "float-alt",  delay: "1.8s" },
+  { name: "postgresql", label: "PostgreSQL",  color: "#4169E1", modifier: "postgres",   anim: "float-anim", delay: "2.2s" },
+];
+
 function ConsoleMetric({ value, suffix, label }) {
   const { count, ref } = useCountUpOnReveal(value, 1600);
 
@@ -181,34 +192,21 @@ export default function Hero() {
             <span />
           </div>
 
-          <SystemConsole />
+          <div className="hero__stage">
+            <SystemConsole />
 
-          <div
-            className="hero__chip hero__chip--py float-anim"
-            role="img"
-            aria-label="Python"
-            title="Python"
-            style={{ "--chip": "#3776AB" }}
-          >
-            <TechLogo name="python" size={22} />
-          </div>
-          <div
-            className="hero__chip hero__chip--rx float-alt"
-            role="img"
-            aria-label="React"
-            title="React"
-            style={{ "--chip": "#61DAFB" }}
-          >
-            <TechLogo name="react" size={22} />
-          </div>
-          <div
-            className="hero__chip hero__chip--tf float-anim"
-            role="img"
-            aria-label="TensorFlow"
-            title="TensorFlow"
-            style={{ "--chip": "#FF6F00", animationDelay: "1.1s" }}
-          >
-            <TechLogo name="tensorflow" size={22} />
+            {FLOATING_TECHS.map((tech) => (
+              <div
+                key={tech.name}
+                className={`hero__chip hero__chip--${tech.modifier} ${tech.anim}`}
+                role="img"
+                aria-label={tech.label}
+                title={tech.label}
+                style={{ "--chip": tech.color, animationDelay: tech.delay }}
+              >
+                <TechLogo name={tech.name} size={22} />
+              </div>
+            ))}
           </div>
         </div>
       </div>

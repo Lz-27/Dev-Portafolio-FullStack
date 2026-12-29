@@ -160,7 +160,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 500px;
+  min-height: 540px;
 }
 
 .hero__orbit {
@@ -209,7 +209,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 432px;
+  max-width: 500px;
   overflow: hidden;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-2xl);
@@ -233,7 +233,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 0.7rem 0.95rem;
+  padding: 0.8rem 1.05rem;
   border-bottom: 1px solid var(--border-subtle);
   background: color-mix(in srgb, var(--bg-elevated) 62%, transparent);
 }
@@ -283,10 +283,10 @@
 }
 
 .console__body {
-  padding: 1.2rem 1.15rem 1.15rem;
+  padding: 1.35rem 1.3rem 1.3rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.75;
+  font-size: 0.82rem;
+  line-height: 1.8;
 }
 
 .console__prompt-line {
@@ -324,13 +324,13 @@
 
 .console__row {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 0.65rem;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 0.7rem;
   align-items: baseline;
 }
 
 .console__key {
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -338,7 +338,7 @@
 
 .console__value {
   color: var(--text-secondary);
-  font-size: 0.73rem;
+  font-size: 0.79rem;
 }
 
 .console__value--chips {
@@ -348,12 +348,12 @@
 }
 
 .console__value--chips span {
-  padding: 0.06rem 0.34rem;
+  padding: 0.07rem 0.4rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xs);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  font-size: 0.64rem;
+  font-size: 0.69rem;
 }
 
 .console__prompt-line--status { margin-top: 0.55rem; }
@@ -363,7 +363,7 @@
   align-items: center;
   gap: 0.5rem;
   color: var(--brand-primary);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .console__metrics {
@@ -376,8 +376,8 @@
 .console__metric {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.85rem 0.95rem;
+  gap: 0.25rem;
+  padding: 0.95rem 1.05rem;
   border-right: 1px solid var(--border-subtle);
 }
 
@@ -385,7 +385,7 @@
 
 .console__metric-value {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.68rem;
   font-weight: var(--fw-semibold);
   line-height: 1;
   letter-spacing: -0.03em;
@@ -400,7 +400,7 @@
 
 .console__metric-label {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -419,6 +419,12 @@
 }
 
 /* ─── Logos flotantes ── */
+.hero__stage {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
 .hero__chip {
   position: absolute;
   z-index: 3;
@@ -455,19 +461,44 @@
     var(--shadow-lg);
 }
 
-.hero__chip--py {
-  top: 7%;
-  left: -7%;
+.hero__chip--claudecode {
+  top: -26px;
+  left: 7%;
 }
 
-.hero__chip--rx {
-  top: 15%;
-  right: -8%;
+.hero__chip--deepseek {
+  top: -30px;
+  right: 13%;
 }
 
-.hero__chip--tf {
-  bottom: 9%;
-  right: -4%;
+.hero__chip--docker {
+  top: 22%;
+  left: -28px;
+}
+
+.hero__chip--github {
+  top: 19%;
+  right: -28px;
+}
+
+.hero__chip--python {
+  top: 63%;
+  left: -34px;
+}
+
+.hero__chip--react {
+  bottom: -26px;
+  left: 8%;
+}
+
+.hero__chip--aws {
+  top: 61%;
+  right: -34px;
+}
+
+.hero__chip--postgres {
+  bottom: -30px;
+  right: 11%;
 }
 
 /* ─── Scroll cue ── */
@@ -521,17 +552,13 @@
   .hero__copy { max-width: 780px; }
 
   .hero__visual {
-    min-height: 430px;
+    min-height: 470px;
     justify-content: flex-start;
     padding-left: clamp(0rem, 5vw, 4rem);
   }
 
   .hero__orbit--one { width: 430px; height: 430px; }
   .hero__orbit--two { width: 320px; height: 320px; }
-
-  .hero__chip--py { left: -2%; }
-  .hero__chip--rx { right: 4%; }
-  .hero__chip--tf { right: 8%; }
 }
 
 @media (max-width: 860px) {
@@ -544,7 +571,7 @@
   .hero__title { font-size: clamp(2.6rem, 9.2vw, 4.2rem); }
 
   .hero__visual {
-    min-height: 390px;
+    min-height: 420px;
     justify-content: center;
     padding-left: 0;
   }

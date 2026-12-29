@@ -1,0 +1,22 @@
+/* ─── Scroll Progress ───────────────────────────────────────────────────────── */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: calc(var(--z-header) + 1);
+  height: 2px;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--brand-primary) 45%, transparent);
+  will-change: transform;
+}
