@@ -13,23 +13,23 @@ export const PROJECT_CATEGORIES = [
 export const PROJECTS = [
   {
     id: 1,
-    slug: "sistema-prediccion-ventas",
-    titulo: "Sistema de Predicción de Ventas",
-    descripcion: "Modelo ML para predecir ventas con series temporales y análisis de tendencias.",
+    slug: "Diagramalo",
+    titulo: "Diagramalo",
+    descripcion: "Diagramalo es una aplicación web full-stack de diagramación rápida de procesos (Text-to-Flowchart Structured Builder). En lugar de dibujar cajas a mano y alinear flechas en un lienzo vacío, defines tus pasos en un panel lateral estructurado, eliges una de las 28 figuras estándar ISO / Microsoft Office con un solo clic y el sistema organiza, conecta y enruta automáticamente todo el diagrama en tiempo real.",
     detalles:
       "Desarrollo completo de un sistema de predicción de ventas usando Python, TensorFlow y FastAPI. El modelo alcanza 94% de precisión en predicciones a 30 días utilizando LSTM y técnicas de feature engineering avanzadas.",
     categoria: "data",
     categoriaLabel: "Data / IA",
-    imagen: null,
+    imagen: "/image_of_projects/Diagramalo.png",
     imagenes: [],
-    tecnologias: ["Python", "TensorFlow", "FastAPI", "React", "PostgreSQL"],
-    github: "https://github.com/tu-usuario/proyecto",
+    tecnologias: ["TypeScript","Python", "React", "Javascript", "PostgreSQL"],
+    github: "https://github.com/Lz-27/Diagramalo",
     demo: "https://demo.com",
     destacado: true,
   },
   {
     id: 2,
-    slug: "dashboard-analisis-realtime",
+    slug: "Forensic_Suite_SOC",
     titulo: "Dashboard de Análisis en Tiempo Real",
     descripcion: "Visualización interactiva de métricas y datos con WebSockets y D3.js.",
     detalles:

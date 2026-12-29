@@ -27,6 +27,11 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem(STORAGE_KEY, theme);
+
+    const themeColors = { dark: "#050607", light: "#F3F6F5", navy: "#050B16" };
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", themeColors[theme]);
   }, [theme]);
 
   // Cicla entre temas: dark → light → navy → dark
